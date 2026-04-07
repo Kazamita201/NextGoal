@@ -1,0 +1,92 @@
+nextgoal/
+├─ index.html
+├─ style.css
+├─ script.js
+├─ assets/
+│   ├─ videos/
+│   ├─ images/git remote add origin https://github.com/Kazamita201/NextGoal.git
+ git branch -M main 
+git push -u origin mainecho "# NextGoal" >> README.md 
+git init 
+git add README.md 
+git commit -m "first commit" 
+git branch -M main 
+git remote add origin https://github.com/Kazamita201/NextGoal.git
+ git push -u origin main<section class="py-10 px-6 max-w-7xl mx-auto">
+    <div class="glass p-8 rounded-3xl border-neon/20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">
+            <i class="fas fa-brain"></i>
+        </div>
+        
+        <div class="relative z-10">
+            <h2 class="font-sport text-2xl mb-6 flex items-center gap-3">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-neon"></span>
+                </span>
+                NextGoal <span class="text-neon">AI Coach</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <p class="text-gray-400 text-sm italic">"Cuéntale a la IA cómo te sientes hoy o qué quieres mejorar..."</p>
+                    <textarea id="ai-input" class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm focus:outline-none focus:border-neon transition" rows="3" placeholder="Ej: Me siento cansado pero quiero mejorar mi potencia de tiro..."></textarea>
+                    <button onclick="consultarIA()" class="w-full bg-white text-black font-bold py-3 rounded-xl hover:bg-neon transition-colors uppercase text-xs tracking-widest">
+                        Analizar Desempeño
+                    </button>
+                </div>
+
+                <div id="ai-response-container" class="bg-black/40 border border-white/5 rounded-2xl p-6 min-h-[150px] flex flex-col justify-center">
+                    <div id="ai-loader" class="hidden flex justify-center items-center gap-2">
+                        <div class="w-2 h-2 bg-neon rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-neon rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                        <div class="w-2 h-2 bg-neon rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    </div>
+                    <p id="ai-text" class="text-gray-300 text-sm leading-relaxed">
+                        Esperando datos... Ingresa tu estado actual para recibir un plan personalizado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // MOTOR DE IA LOGICA (Simulación de Red Neuronal de Recomendación)
+    function consultarIA() {
+        const input = document.getElementById('ai-input').value.toLowerCase();
+        const textElement = document.getElementById('ai-text');
+        const loader = document.getElementById('ai-loader');
+        
+        // Efecto de carga
+        textElement.classList.add('hidden');
+        loader.classList.remove('hidden');
+
+        setTimeout(() => {
+            loader.classList.add('hidden');
+            textElement.classList.remove('hidden');
+
+            // Lógica de Procesamiento de Lenguaje Natural (Básica)
+            let respuesta = "";
+
+            if (input.includes("cansado") || input.includes("fatiga")) {
+                respuesta = "🟢 **RECOMENDACIÓN IA:** Detecto niveles bajos de energía. Olvida el cardio hoy. Prioriza **Recuperación Activa**: 15 min de estiramientos dinámicos y una comida alta en potasio (plátano/aguacate).";
+            } else if (input.includes("tiro") || input.includes("potencia")) {
+                respuesta = "🔥 **PLAN DE ATAQUE:** Basado en tu objetivo, inicia con 3 series de 'Plyometric Jumps' y luego 20 disparos enfocados en el empeine. Mantén el pie de apoyo firme.";
+            } else if (input.includes("regates") || input.includes("dribbling")) {
+                respuesta = "⚡ **ENTRENAMIENTO ELITE:** Enfócate en el cambio de ritmo. La IA sugiere: 10 min de 'Slalom' con conos y finalización en velocidad.";
+            } else if (input === "") {
+                respuesta = "⚠️ Por favor, escribe algo para que pueda ayudarte a mejorar.";
+            } else {
+                respuesta = "🤖 **ANÁLISIS COMPLETADO:** Veo que quieres mejorar de forma general. Tu plan de hoy: 20 min de técnica individual y 10 min de visión de juego analizando videos de Modric.";
+            }
+
+            textElement.innerHTML = respuesta;
+            
+            // Efecto visual de escritura
+            textElement.style.animation = 'none';
+            textElement.offsetHeight; 
+            textElement.style.animation = 'slideUp 0.5s ease';
+        }, 1500);
+    }
+</script>
